@@ -14,6 +14,9 @@
 | `ci/archive/PROGRESS.md` | 归档 | 早期 shader 研究进度 | `03_RENDER.md` |
 | `HCA_*`（4 篇，已删） | 作废 | HCA 判定演进 7 次后确认 `ciphType=56` 用恒等表即可，无需密钥 | `01_DECRYPT.md` |
 
+| `frontend/*.html`（5 个） | **错误方向** | 用 HTML/WebView 自建大厅：无法显示官方 ASTC 图集、与 3D 场景无法同帧合成、状态机重复 | `07_UI_WRONG_DIRECTION.md` |
+| `webview/index.html`、`explore.html`、`launcher.html` | **错误方向** | 同上，浏览器外壳方案 | `07_UI_WRONG_DIRECTION.md` |
+
 ## 判定为「现行有效」的关键结论
 
 - 视频：495/495 全量普查，UNKNOWN=0；MPEG-1 208 个靠补 picture 起始码可解帧（600/659，剩余 59 帧待修）。
