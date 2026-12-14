@@ -14,6 +14,11 @@
 | [07_UI_WRONG_DIRECTION.md](07_UI_WRONG_DIRECTION.md) | 44 | 自建 UI 走网页/HTML 是错误方向（已废弃） |
 | [DEPRECATED.md](DEPRECATED.md) | - | 作废/错误方向清单，附现行权威 |
 
+## 代码在哪
+
+自研客户端与解码器源码在 `uma-offline`（公开）。按「想验证什么」查找的索引见 [CODE_INDEX.md](CODE_INDEX.md)：
+解密、容器解析、ASTC 解码各阶段、渲染管线、玩法逻辑都标注了文件链接与**当前完成度**，未完成的不会写成已完成。
+
 ## 机器可读
 
 `INDEX.json`：每篇的行数、字节数、来源文档清单。
