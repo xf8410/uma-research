@@ -1,6 +1,7 @@
 # uma 研究结论（合并版）
 
-> 手机上的 `ci/` 有 39 篇散文档，这里按主题合并成 6 篇 + 淘汰清单，全部 Markdown，便于直接阅读与机读。
+> 手机上有 154 篇 Markdown、10 个 HTML 散落在各处，这里按主题合并，全部 Markdown，可直接阅读与机读。
+> **HTML/WebView 自建 UI 已判定为错误方向**，见 `07_UI_WRONG_DIRECTION.md`。
 
 | 文件 | 行 | 内容 |
 |---|---:|---|
@@ -10,14 +11,15 @@
 | [04_GAME.md](04_GAME.md) | 148 | 04_GAME |
 | [05_PROCESS.md](05_PROCESS.md) | 761 | 05_PROCESS |
 | [06_PITFALLS.md](06_PITFALLS.md) | 519 | 06_PITFALLS |
-| [DEPRECATED.md](DEPRECATED.md) | - | 作废/被取代的文档清单，附现行权威 |
+| [07_UI_WRONG_DIRECTION.md](07_UI_WRONG_DIRECTION.md) | 44 | 自建 UI 走网页/HTML 是错误方向（已废弃） |
+| [DEPRECATED.md](DEPRECATED.md) | - | 作废/错误方向清单，附现行权威 |
 
 ## 机器可读
 
-`INDEX.json` 给出每篇的行数、字节数与来源文档列表，脚本可直接消费。
+`INDEX.json`：每篇的行数、字节数、来源文档清单。
 
-## 与源码仓库的关系
+## 相关仓库
 
-- 源码与实现：`https://github.com/xf8410/uma-offline`
-- 素材（Release 分卷）：`uma-assets-01`…`07`
-- 本仓库：只放合并后的结论，不放素材。
+- 源码：https://github.com/xf8410/uma-offline
+- 素材 Release：`uma-assets-01`…`07`
+- 本仓：只放结论，不放素材。
