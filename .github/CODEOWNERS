@@ -1,0 +1,10 @@
+# 权威口径与守门代码：仅仓主可改。CODEOWNERS 须配合分支保护「Require review from Code Owners」生效，
+# 具体设置步骤见 README.md 的分支保护一节。
+CLAIMS.json @xf8410
+AGENTS.md @xf8410
+DIRECTION_CHANGE.md @xf8410
+DEPRECATED.md @xf8410
+CODE_INDEX.md @xf8410
+scripts/claims-guard.mjs @xf8410
+scripts/guard-selftest.mjs @xf8410
+.github/workflows/claims-guard.yml @xf8410
