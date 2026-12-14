@@ -1,41 +1,40 @@
 {
- "generated": "2026-12-14T06:09:37.931Z",
+ "generated": "2026-12-14T06:11:56.375Z",
  "docs": [
   {
    "file": "01_DECRYPT.md",
    "lines": 856,
-   "bytes": 30307,
    "title": "01_DECRYPT"
   },
   {
    "file": "02_FORMATS.md",
    "lines": 1859,
-   "bytes": 40633,
    "title": "02_FORMATS"
   },
   {
    "file": "03_RENDER.md",
    "lines": 1001,
-   "bytes": 26269,
    "title": "03_RENDER"
   },
   {
    "file": "04_GAME.md",
    "lines": 148,
-   "bytes": 4307,
    "title": "04_GAME"
   },
   {
    "file": "05_PROCESS.md",
    "lines": 761,
-   "bytes": 20315,
    "title": "05_PROCESS"
   },
   {
    "file": "06_PITFALLS.md",
    "lines": 519,
-   "bytes": 11685,
    "title": "06_PITFALLS"
+  },
+  {
+   "file": "07_UI_WRONG_DIRECTION.md",
+   "lines": 44,
+   "title": "自建 UI 走网页/HTML 是错误方向（已废弃）"
   }
  ]
 }
