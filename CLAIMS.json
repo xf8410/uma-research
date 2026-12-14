@@ -1,0 +1,608 @@
+{
+ "schema_version": 1,
+ "source_of_seed_claims": "xf8410/uma-research HANDOFF.md @ef0e35dc，经 2026-12-14 本地复验后分级（见 ci/REVERIFY_20261214.md）",
+ "guard": {
+  "claimsFile": "CLAIMS.json",
+  "index": {
+   "path": "INDEX.json",
+   "dir": ".",
+   "includeRegex": "^\\d{2}_.*\\.md$",
+   "recursive": false
+  },
+  "deprecatedFile": "DEPRECATED.md",
+  "codeIndexFile": "CODE_INDEX.md",
+  "codeIndexGeneratedBlock": false,
+  "agentsFile": "AGENTS.md",
+  "codeownersFile": ".github/CODEOWNERS",
+  "directionChangeFile": "DIRECTION_CHANGE.md",
+  "directionTemplateFile": "templates/DIRECTION_CHANGE.md",
+  "onlineBlobCheck": false
+ },
+ "claims": [
+  {
+   "id": "local-packs-are-ios",
+   "claim": "本机 packs/full 与 packs/2d 资源全部是 iOS 包：full 下载源 URL 写死 /iOS/assetbundles；full 与 2d 样本 SerializedFile targetPlatform=9；2d 纹理索引 23768 条格式全为 50（ASTC 6x6）",
+   "evidence": [
+    "HANDOFF.md",
+    "https://github.com/xf8410/uma-offline/blob/main/tools/dl_all.mjs"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "2d-tex fmt50",
+      "numerator": 23768,
+      "denominator": 23768
+     }
+    ]
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "dl_all.mjs BASE 实读；full/2d 各一 UnityFS 样本以 bundleinfo 解析 SerializedFile 头 platform=9；out/2d-tex-index.json 全量计数 fmt 分布"
+   }
+  },
+  {
+   "id": "astc-device-6x6",
+   "claim": "本机驱动仅接受 ASTC 4x4（ETC1 与 ASTC 4x4 上传 err=0x0），5x5/6x6/8x8/12x12 一律 err=0x501；iOS 官方贴图 6x6 占 13041/13320、UI 图集 2997/3000，GPU 直传不可用",
+   "evidence": [
+    "03_RENDER.md",
+    "HANDOFF.md",
+    "https://github.com/xf8410/uma-offline/blob/main/engine/src/main/java/com/umameta/engine/MainActivity.kt"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [
+    "gpu-direct-upload-ios-6x6"
+   ],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [
+    "android-branch-texture-format"
+   ],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "all textures 6x6",
+      "numerator": 13041,
+      "denominator": 13320
+     },
+     {
+      "label": "ui atlas 6x6",
+      "numerator": 2997,
+      "denominator": 3000
+     }
+    ]
+   },
+   "verification": {
+    "level": "recorded-experiment",
+    "rechecked_at": "2026-12-14",
+    "method": "ASTC_DEVICE_LIMIT.md 七类排除项记录 + MainActivity 多处 0x501 注释互证；原始 logcat 未留存，见 notes"
+   }
+  },
+  {
+   "id": "android-packs-only-master-movie",
+   "claim": "packs/android/ 只有 manifest_android_master.json（1 条）与 manifest_android_movie.json（495 条），没有 assetbundle 清单，安卓 2D/3D 资源一张未下",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [
+    "android-resources-downloaded"
+   ],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "parts": [
+     1,
+     495
+    ],
+    "total": 496
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "目录列表 + 两 JSON 数组长度实数"
+   }
+  },
+  {
+   "id": "android-branch-texture-format",
+   "claim": "安卓 assetbundle 分支纹理格式为 ETC2 等平台匹配格式、GPU 原生直传（待枚举闭环）",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "open",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "progress": {
+    "done": 0,
+    "total": 3
+   },
+   "verification_needed": "取回 /dl/resources/Manifest 的 assetbundle 分类清单后抽样 3 个安卓包，逐个记录 SerializedFile platform 与 Texture2D 格式枚举，原始输出存入 ci/ 并引用本 id；完成前不得切换主资源源、不得推翻 astc-device-6x6 路线",
+   "verification": {
+    "level": "hypothesis",
+    "rechecked_at": "2026-12-14",
+    "method": "HANDOFF 七-2「期望 ETC2」；root_manifest.bin 两平台字符串已实测，android_platform_payload 仅见 movie/master 分类"
+   }
+  },
+  {
+   "id": "official-android-platform-matched",
+   "claim": "官方客户端在安卓上不卡是因为它用平台匹配的资源包（GPU 原生上传、零 CPU 解码）",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "inferred",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [
+    "android-branch-texture-format"
+   ],
+   "requires_before_direction_change": [],
+   "verification_needed": "依赖 android-branch-texture-format 闭环后升级；闭环前只可作推理，不得当实测引用",
+   "verification": {
+    "level": "inference",
+    "rechecked_at": "2026-12-14",
+    "method": "HANDOFF 一「后果」段推理；本机无安卓包可验"
+   }
+  },
+  {
+   "id": "ab-decrypt-full-scan",
+   "claim": "AssetBundle 解密扫描 334117 个文件 fail=0（明文 159872 + 转化 174245），88 字节 XOR 方案对全量成立；out/env-dec 已解密环境包 661 个文件齐备",
+   "evidence": [
+    "https://github.com/xf8410/uma-research/blob/main/01_DECRYPT.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "parts": [
+     159872,
+     174245
+    ],
+    "total": 334117,
+    "counts": {
+     "env_dec_files": 661
+    }
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "out/decrypt.log 末行 DONE plain=159872 converted=174245 fail=0 total=334117；env-dec 目录文件名计数 661"
+   }
+  },
+  {
+   "id": "usm-audio-export-files",
+   "claim": "USM 音频导出产物 out/audio 共 315 个文件",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "audio files",
+      "numerator": 315,
+      "denominator": 315
+     }
+    ]
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "out/audio 递归文件计数 = 315"
+   }
+  },
+  {
+   "id": "usm-audio-error-frames-zero",
+   "claim": "USM 音频导出 315/315 成功、错误帧 0",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "verification_needed": "重跑音频解码校验脚本并留存逐文件错误帧统计原始输出；现有 verify_audio_light.log 口径不同（hcaPlain 150、fail 165 旧判），不能替代",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "仅 HANDOFF 二及 AUDIO_EXPORT 记录；产物计数已另行实测，不含错误帧统计"
+   }
+  },
+  {
+   "id": "cri-mask-32-32",
+   "claim": "Sofdec2 cri_mask 的 audioMask 32/32 自洽",
+   "evidence": [
+    "HANDOFF.md",
+    "https://github.com/xf8410/uma-offline/blob/main/engine/src/format/CriMask.kt"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "audioMask",
+      "numerator": 32,
+      "denominator": 32
+     }
+    ]
+   },
+   "verification_needed": "留存 mask 自洽校验脚本的原始输出（输入样本与 32/32 逐项结果）",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "CriMask.kt 源码存在；32/32 统计无原始输出留存"
+   }
+  },
+  {
+   "id": "usm-mpeg1-framing-600-659",
+   "claim": "USM MPEG-1 组帧可解 600/659 帧，剩余为 I 帧 picture 起始码待修",
+   "evidence": [
+    "HANDOFF.md",
+    "https://github.com/xf8410/uma-offline/blob/main/tools/usm_mpeg1.js"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "mpeg1 frames",
+      "numerator": 600,
+      "denominator": 659
+     }
+    ]
+   },
+   "verification_needed": "重跑 usm_mpeg1.js 并留存帧计数原始输出（成功/失败逐帧清单）",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "HANDOFF 二与 usm_mpeg1.js 头注释同源记录，无独立运行日志"
+   }
+  },
+  {
+   "id": "master-mdb-export",
+   "claim": "master.mdb 全量导出 644 表 / 462960 行；out/mdb/text_data.jsonl 已单列至 out/story/text_data.jsonl（故 out/mdb 下 jsonl 643 个）",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "counts": {
+     "tables": 644,
+     "rows": 462960,
+     "jsonl_in_mdb_dir": 643
+    }
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "out/mdb/_index.json tables=644 totalRows=462960；643 jsonl 逐文件行数求和=462960，缺失表名 text_data 在 story 目录"
+   }
+  },
+  {
+   "id": "story-text-export",
+   "claim": "剧本文本导出 99637 行 / 392 类 / text 字段总字数 2047366",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "counts": {
+     "lines": 99637,
+     "categories": 392,
+     "chars": 2047366
+    }
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "text_data.jsonl 行数实数=99637；by_category 条目=392；逐行 JSON 解析 text 长度求和=2047366"
+   }
+  },
+  {
+   "id": "tex2d-index-all-fmt50",
+   "claim": "2D 纹理索引 out/2d-tex-index.json 共 23768 条，格式分布全为 50（ASTC 6x6）",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "ratios": [
+     {
+      "label": "fmt50",
+      "numerator": 23768,
+      "denominator": 23768
+     }
+    ]
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "索引对象键数=23768，全部值 fmt 字段分布 {50: 23768}"
+   }
+  },
+  {
+   "id": "scenegraph-parse-counts",
+   "claim": "场景图解析多包合并后 456 Transform / 13 根 / 深度 2",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "counts": {
+     "transforms": 456,
+     "roots": 13,
+     "depth": 2
+    }
+   },
+   "verification_needed": "留存 diag_scene 类脚本对固定包集合的原始输出（包名单+计数）",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "仅 HANDOFF 二记录；本地 out/scene-picks.txt 仅包哈希列表，无计数"
+   }
+  },
+  {
+   "id": "astc-decoder-code-state",
+   "claim": "ASTC CPU 解码现状（以源码为准）：void-extent 已实现；单分区已接入但颜色反量化为线性映射、权重为最近网格点（精确插值待补）；多分区 return null 落灰填充；块模式/ISE/端点展开有单测文件",
+   "evidence": [
+    "https://github.com/xf8410/uma-offline/blob/main/engine/src/format/astc/AstcBlock.kt",
+    "https://github.com/xf8410/uma-offline/blob/main/engine/src/format/astc/AstcDecoder.kt"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "progress": {
+    "done": 2,
+    "total": 3
+   },
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "AstcBlock.kt 逐行核：partCount!=1 return null；颜色线性反量化；权重最近点注释；AstcDecoder 已接线 AstcBlock.decode；test 目录 3 个 ASTC 单测文件存在。AstcDecoder 头注释与 CODE_INDEX 旧行已过时，以代码行为准"
+   }
+  },
+  {
+   "id": "astc-block-coverage",
+   "claim": "ASTC 块分布覆盖率：void-extent 56.6% + 单分区 42.2% + 多分区 1.2% = 100%",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "numbers": {
+    "parts": [
+     56.6,
+     42.2,
+     1.2
+    ],
+    "total": 100,
+    "tolerance": 0.001
+   },
+   "verification_needed": "留存块模式普查脚本+样本范围+原始计数输出；现存 astc_stat.js 仅抽 3 个 UI 图集且无输出留存，分母口径待核",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "三数算术自洽（56.6+42.2+1.2=100.0）已核；出处仅 HANDOFF 单源"
+   }
+  },
+  {
+   "id": "touch-handler-no-coords",
+   "claim": "现行 UmaGLSurfaceView 触摸处理不读 MotionEvent 坐标（getX/getY/getHistoricalRawPointerCoords 均无）",
+   "evidence": [
+    "https://github.com/xf8410/uma-offline/blob/main/engine/src/main/java/com/umameta/engine/MainActivity.kt"
+   ],
+   "status": "verified",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "MainActivity.kt 全文 grep getX()/getY()/getHistoricalRawPointerCoords 无命中；onTouchEvent 片段仅计数 dragSamples 并 queueEvent 固定增量"
+   }
+  },
+  {
+   "id": "touch-abort-incident",
+   "claim": "历史上 onTouchEvent 读坐标触发原生 abort（getHistoricalRawPointerCoords: Invalid pointer index）后已改不读坐标",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "verification_needed": "留存当时的 logcat/abort 原始片段；现行代码状态见 touch-handler-no-coords",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "事件本身仅 HANDOFF 五记录；修复后代码状态已实测"
+   }
+  },
+  {
+   "id": "permesh-texture-incident",
+   "claim": "逐网格贴图开启后 RSS 达 739MB、GL 线程数十秒不出帧，已关闭（perMeshTexture=false）",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "reported",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "verification_needed": "留存 RSS 采样原始输出；现行开关值已由源码实测（MainActivity perMeshTexture=false）",
+   "verification": {
+    "level": "doc-only",
+    "rechecked_at": "2026-12-14",
+    "method": "739MB 数字仅 HANDOFF 五记录；开关现值=false 已实测"
+   }
+  },
+  {
+   "id": "trainingsystem-overwrite-incident",
+   "claim": "TrainingSystem.kt 曾被同名新实现覆盖导致编译失败，后以 restore 提交恢复原文件；与既有文件同名先查 git log 或换名",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "verified",
+   "commit": "e87d3b3",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [],
+   "verification": {
+    "level": "primary-rechecked",
+    "rechecked_at": "2026-12-14",
+    "method": "GitHub API commits?path=engine/src/game/TrainingSystem.kt 共 3 条，最新 e87d3b3 restore: original game.TrainingSystem (was overwritten by ...)"
+   }
+  },
+  {
+   "id": "goal-1to1-fidelity",
+   "claim": "目标口径为 1:1 复刻离线客户端（原生 GLES、非网页版）；任何降级（1:1→近似、运行时→离线转码）必须显式标注并给出像素/音频级误差指标",
+   "evidence": [
+    "HANDOFF.md",
+    "AGENTS.md"
+   ],
+   "status": "decision",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": []
+  },
+  {
+   "id": "route-android-manifest-first",
+   "claim": "路线优先级：先取安卓 assetbundle 清单并抽样验证格式（关闭 android-branch-texture-format），再决定是否切主资源源；离线转 ASTC→ETC2 次之，运行时 CPU 解码仅兜底",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "decision",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": null,
+   "depends_on": [
+    "official-android-platform-matched"
+   ],
+   "requires_before_direction_change": []
+  },
+  {
+   "id": "astc-cpu-decoder-not-primary-route",
+   "claim": "ASTC 运行时 CPU 解码不作 1:1 主路线（几十毫秒/张+数百 MB 常驻），仅兜底或离线转码",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "decision",
+   "commit": "ef0e35dc",
+   "supersedes": [
+    "astc-cpu-decoder-is-primary-route"
+   ],
+   "invalidated_by": null,
+   "depends_on": [],
+   "requires_before_direction_change": [
+    "android-branch-texture-format"
+   ]
+  },
+  {
+   "id": "android-resources-downloaded",
+   "claim": "（旧误说）安卓资源已经下载",
+   "evidence": [
+    "HANDOFF.md"
+   ],
+   "status": "superseded",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": "android-packs-only-master-movie",
+   "counter_evidence": "packs/android 目录实测仅 master/movie 两清单（ci/REVERIFY_20261214.md）",
+   "depends_on": [],
+   "requires_before_direction_change": []
+  },
+  {
+   "id": "astc-cpu-decoder-is-primary-route",
+   "claim": "（旧路线）引擎内置 ASTC CPU 解码是长久主路线",
+   "evidence": [
+    "03_RENDER.md"
+   ],
+   "status": "superseded",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": "astc-cpu-decoder-not-primary-route",
+   "counter_evidence": "HANDOFF 三结论（运行时数十毫秒/张+数百 MB，非 1:1 路线）与四路线排序；该降级在 android-branch-texture-format 闭环前保留",
+   "depends_on": [],
+   "requires_before_direction_change": []
+  },
+  {
+   "id": "gpu-direct-upload-ios-6x6",
+   "claim": "（旧假设）官方 iOS 6x6 ASTC 贴图可直接 GPU 上传本机",
+   "evidence": [
+    "03_RENDER.md"
+   ],
+   "status": "superseded",
+   "commit": "ef0e35dc",
+   "supersedes": [],
+   "invalidated_by": "astc-device-6x6",
+   "counter_evidence": "ASTC_DEVICE_LIMIT.md 实测表：6x6 上传 err=0x501，七类排除项后仍失败",
+   "depends_on": [],
+   "requires_before_direction_change": []
+  }
+ ]
+}
