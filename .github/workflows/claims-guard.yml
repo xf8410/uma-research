@@ -1,0 +1,33 @@
+name: claims-guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claims-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  claims-guard:
+    name: claims-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: validate CLAIMS and indexes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GUARD_ONLINE: '1'
+        run: node scripts/claims-guard.mjs
+      - name: guard self-test
+        run: node scripts/guard-selftest.mjs
