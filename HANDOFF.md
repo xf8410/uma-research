@@ -62,7 +62,7 @@
 
 - 源码：`github.com/xf8410/uma-offline`（公开）
 - 结论文档：`github.com/xf8410/uma-research`（公开，7 篇合并文档 + 淘汰清单 + CODE_INDEX）
-- 素材 Release：`uma-assets-01`…`07`（已临时转公开，收尾请改回私有）
+- 素材 Release：`uma-assets-01`…`07`（保持公开；用户 2026-12-16 指示：公开即可，不要再转私有）
   - `07-3d-env`：17 卷 1,485MB（CI 打包，可用）
   - `02-2d-art`：139 片 2,581MB；`01-3d-chara`：178 片 3,341MB
 - 本机：`packs/full`（iOS 原始包）、`packs/2d`（2.5GB）、`out/env-dec`（661 个已解密环境包）
